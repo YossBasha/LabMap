@@ -110,22 +110,21 @@
     </style>
 
     <style name="TimetableCell" parent="LabMapText">
-        <item name="android:layout_width">0dp</item>
-        <item name="android:layout_height">70dp</item>
-        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_width">72dp</item>
+        <item name="android:layout_height">64dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:textSize">11sp</item>
         <item name="android:textColor">@color/labmap_text_soft</item>
     </style>
 
     <style name="TimetableHeader" parent="TimetableCell">
-        <item name="android:layout_height">54dp</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="TimetableDayHeader" parent="TimetableHeader">
         <item name="android:layout_width">64dp</item>
-        <item name="android:layout_columnWeight">0</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textStyle">bold</item>
         <item name="android:textSize">10sp</item>
@@ -133,19 +132,19 @@
 
     <style name="TimetableDay" parent="TimetableCell">
         <item name="android:layout_width">64dp</item>
-        <item name="android:layout_columnWeight">0</item>
         <item name="android:gravity">start|center_vertical</item>
         <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
         <item name="android:textColor">@color/labmap_text</item>
     </style>
 
     <style name="TimetableCourseGreen" parent="TimetableCell">
-        <item name="android:layout_margin">4dp</item>
-        <item name="android:layout_height">62dp</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:layout_height">60dp</item>
         <item name="android:background">@drawable/bg_badge_green</item>
         <item name="android:textColor">@color/labmap_lime</item>
         <item name="android:textStyle">bold</item>
-        <item name="android:textSize">11sp</item>
+        <item name="android:textSize">10sp</item>
     </style>
 
     <style name="TimetableCourseViolet" parent="TimetableCourseGreen">

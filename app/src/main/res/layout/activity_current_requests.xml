@@ -1,93 +1,229 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_screen"
-    android:fillViewport="true"
-    android:scrollbars="none"
     tools:ignore="HardcodedText">
 
-    <FrameLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="917dp">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="120dp"
+        android:scrollbars="none">
 
-    <include layout="@layout/view_app_header" />
-
-    <TextView
-        style="@style/LabMapTitle"
-        android:layout_width="match_parent"
-        android:layout_height="45dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="112dp"
-        android:layout_marginEnd="24dp"
-        android:text="Current requests" />
-
-    <TextView
-        style="@style/LabMapBody"
-        android:layout_width="match_parent"
-        android:layout_height="20dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="170dp"
-        android:layout_marginEnd="24dp"
-        android:text="Track your lab reservation requests." />
-
-    <TextView
-        style="@style/LabMapSection"
-        android:layout_width="240dp"
-        android:layout_height="17dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="236dp"
-        android:text="ACTIVE REQUESTS" />
-
-    <TextView
-        style="@style/LabMapBody"
-        android:layout_width="58dp"
-        android:layout_height="17dp"
-        android:layout_gravity="end|top"
-        android:layout_marginTop="236dp"
-        android:layout_marginEnd="24dp"
-        android:gravity="end"
-        android:text="01"
-        android:textSize="12sp" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="344dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="280dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/bg_card">
-
-        <TextView style="@style/LabMapText" android:layout_width="208dp" android:layout_height="34dp" android:layout_marginStart="20dp" android:layout_marginTop="24dp" android:text="Lab A" android:textSize="24sp" android:textStyle="bold" />
-        <TextView style="@style/LabMapBody" android:layout_width="324dp" android:layout_height="18dp" android:layout_marginStart="20dp" android:layout_marginTop="66dp" android:text="Floor 1 • General CS" android:textSize="13sp" />
-        <TextView style="@style/LabMapText" android:layout_width="90dp" android:layout_height="28dp" android:layout_gravity="end|top" android:layout_marginTop="28dp" android:layout_marginEnd="20dp" android:background="@drawable/bg_badge_orange" android:gravity="center" android:text="Pending" android:textColor="@color/labmap_orange" android:textSize="11sp" android:textStyle="bold" />
-        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="20dp" android:layout_marginTop="104dp" android:layout_marginEnd="20dp" android:background="@color/labmap_border" />
-        <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="15dp" android:layout_marginStart="20dp" android:layout_marginTop="124dp" android:layout_marginEnd="20dp" android:text="REQUESTED TIME" android:textColor="@color/labmap_text_soft" android:textSize="11sp" android:textStyle="bold" android:letterSpacing="0.1" />
-        <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginStart="20dp" android:layout_marginTop="146dp" android:layout_marginEnd="20dp" android:text="Monday • 1:00 PM – 3:00 PM" android:textSize="15sp" />
-        <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginStart="20dp" android:layout_marginTop="204dp" android:layout_marginEnd="20dp" android:background="@drawable/bg_note" android:gravity="center_vertical" android:paddingHorizontal="16dp" android:text="Awaiting review" android:textColor="@color/labmap_violet" android:textSize="14sp" />
-        <Button
-            android:id="@+id/cancelRequestButton"
-            style="@style/LabMapDangerButton"
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="44dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginTop="276dp"
-            android:layout_marginEnd="20dp"
-            android:text="Cancel request"
-            android:textSize="14sp" />
-    </FrameLayout>
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="132dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="656dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/bg_card">
-        <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="24dp" android:layout_marginStart="20dp" android:layout_marginTop="20dp" android:layout_marginEnd="20dp" android:text="What happens next?" android:textSize="17sp" android:textStyle="bold" />
-        <TextView style="@style/LabMapBody" android:layout_width="match_parent" android:layout_height="48dp" android:layout_marginStart="20dp" android:layout_marginTop="56dp" android:layout_marginEnd="20dp" android:text="Once your request is reviewed, its status will appear here." android:textSize="14sp" />
-    </FrameLayout>
+            <include layout="@layout/view_app_header" />
+
+            <TextView
+                style="@style/LabMapTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="36dp"
+                android:layout_marginEnd="24dp"
+                android:text="Current requests" />
+
+            <TextView
+                style="@style/LabMapBody"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="24dp"
+                android:text="Track your lab reservation requests." />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="24dp"
+                android:layout_marginEnd="24dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/LabMapSection"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="ACTIVE REQUESTS" />
+
+                <TextView
+                    android:id="@+id/requestCountText"
+                    style="@style/LabMapBody"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="01"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <!-- Active Request Card Container -->
+            <FrameLayout
+                android:id="@+id/requestCardContainer"
+                android:layout_width="match_parent"
+                android:layout_height="344dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_card"
+                android:visibility="visible">
+
+                <TextView
+                    android:id="@+id/requestRoomTitle"
+                    style="@style/LabMapText"
+                    android:layout_width="208dp"
+                    android:layout_height="34dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="24dp"
+                    android:text="Lab A"
+                    android:textSize="24sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/requestRoomSubtitle"
+                    style="@style/LabMapBody"
+                    android:layout_width="324dp"
+                    android:layout_height="18dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="66dp"
+                    android:text="Floor 1 • General CS"
+                    android:textSize="13sp" />
+
+                <TextView
+                    style="@style/LabMapText"
+                    android:layout_width="90dp"
+                    android:layout_height="28dp"
+                    android:layout_gravity="end|top"
+                    android:layout_marginTop="28dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_badge_orange"
+                    android:gravity="center"
+                    android:text="Pending"
+                    android:textColor="@color/labmap_orange"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="104dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@color/labmap_border" />
+
+                <TextView
+                    style="@style/LabMapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="124dp"
+                    android:layout_marginEnd="20dp"
+                    android:letterSpacing="0.1"
+                    android:text="REQUESTED TIME"
+                    android:textColor="@color/labmap_text_soft"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/requestTimeText"
+                    style="@style/LabMapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="146dp"
+                    android:layout_marginEnd="20dp"
+                    android:text="Monday • 1:00 PM – 3:00 PM"
+                    android:textSize="15sp" />
+
+                <TextView
+                    style="@style/LabMapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="204dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/bg_note"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="16dp"
+                    android:text="Awaiting admin review"
+                    android:textColor="@color/labmap_violet"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/cancelRequestButton"
+                    style="@style/LabMapDangerButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="44dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="276dp"
+                    android:layout_marginEnd="20dp"
+                    android:text="Cancel request"
+                    android:textSize="14sp" />
+            </FrameLayout>
+
+            <!-- Empty State Container -->
+            <FrameLayout
+                android:id="@+id/emptyRequestContainer"
+                android:layout_width="match_parent"
+                android:layout_height="160dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_card"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <TextView
+                    style="@style/LabMapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:text="No active requests"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/LabMapBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:text="Select an available lab in Campus Directory to submit a reservation request."
+                    android:textSize="14sp" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="132dp"
+                android:layout_marginStart="24dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="24dp"
+                android:background="@drawable/bg_card"
+                android:padding="20dp">
+
+                <TextView
+                    style="@style/LabMapText"
+                    android:layout_width="match_parent"
+                    android:layout_height="24dp"
+                    android:text="What happens next?"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    style="@style/LabMapBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="36dp"
+                    android:text="Once your request is reviewed by the administrator, its status will appear here."
+                    android:textSize="14sp" />
+            </FrameLayout>
+        </LinearLayout>
+    </ScrollView>
 
     <Button
         android:id="@+id/backToDirectoryButton"
@@ -97,7 +233,6 @@
         android:layout_gravity="bottom"
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
-        android:layout_marginBottom="39dp"
+        android:layout_marginBottom="32dp"
         android:text="BACK TO DIRECTORY" />
-    </FrameLayout>
-</ScrollView>
+</FrameLayout>

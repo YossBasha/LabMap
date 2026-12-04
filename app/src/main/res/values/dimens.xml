@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="course_slot_radius">10dp</dimen>
+    <dimen name="course_badge_radius">8dp</dimen>
+    <dimen name="course_block_stroke">1.5dp</dimen>
+    <dimen name="schedule_cell_text_size">11sp</dimen>
+    <dimen name="schedule_cell_sub_text_size">10sp</dimen>
+</resources>
