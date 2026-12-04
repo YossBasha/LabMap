@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LabMap" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:statusBarColor">@color/labmap_background</item>
+        <item name="android:navigationBarColor">@color/labmap_background</item>
+        <item name="android:windowBackground">@color/labmap_background</item>
+        <item name="colorPrimary">@color/labmap_lime</item>
+        <item name="colorPrimaryVariant">@color/labmap_green_surface</item>
+        <item name="colorOnPrimary">@color/labmap_lime_ink</item>
+        <item name="colorSecondary">@color/labmap_violet</item>
+        <item name="colorOnSecondary">@color/labmap_lime_ink</item>
+        <item name="colorSurface">@color/labmap_surface</item>
+        <item name="colorOnSurface">@color/labmap_text</item>
+    </style>
+</resources>

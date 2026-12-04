@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen"
+    android:fillViewport="true"
+    android:scrollbars="none"
+    tools:ignore="HardcodedText">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="917dp">
+
+    <include layout="@layout/view_app_header" />
+
+    <TextView style="@style/LabMapTitle" android:layout_width="match_parent" android:layout_height="45dp" android:layout_marginStart="24dp" android:layout_marginTop="112dp" android:layout_marginEnd="24dp" android:text="My schedule" />
+    <TextView style="@style/LabMapBody" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginStart="24dp" android:layout_marginTop="170dp" android:layout_marginEnd="24dp" android:text="Your teaching week at a glance." />
+    <TextView style="@style/LabMapSection" android:layout_width="match_parent" android:layout_height="15dp" android:layout_marginStart="24dp" android:layout_marginTop="203dp" android:layout_marginEnd="24dp" android:text="WEEKLY VIEW · EXAMPLE SCHEDULE" android:textSize="10sp" android:letterSpacing="0" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="336dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="244dp"
+        android:layout_marginEnd="24dp"
+        android:background="@drawable/bg_card"
+        android:columnCount="6"
+        android:padding="8dp"
+        android:rowCount="5">
+        <TextView style="@style/TimetableDayHeader" android:text="DAY" />
+        <TextView style="@style/TimetableHeader" android:text="9 AM–&#10;10 AM" />
+        <TextView style="@style/TimetableHeader" android:text="10 AM–&#10;11 AM" />
+        <TextView style="@style/TimetableHeader" android:text="11 AM–&#10;1 PM" />
+        <TextView style="@style/TimetableHeader" android:text="1 PM–&#10;3 PM" />
+        <TextView style="@style/TimetableHeader" android:text="3 PM–&#10;5 PM" />
+
+        <TextView style="@style/TimetableDay" android:text="Sunday" />
+        <TextView style="@style/TimetableCourseGreen" android:text="CA&#10;Lab 4&#10;Sec1 IT" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCourseGreen" android:text="CA&#10;Lab D&#10;Sec3 CS" />
+        <TextView style="@style/TimetableCourseGreen" android:text="CA&#10;Lab 3&#10;Sec3 IT" />
+
+        <TextView style="@style/TimetableDay" android:text="Monday" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCourseViolet" android:text="OR&#10;Hall 3&#10;All IT" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+
+        <TextView style="@style/TimetableDay" android:text="Tuesday" />
+        <TextView style="@style/TimetableCourseGreen" android:text="CA&#10;Hall 1&#10;Sec2 IT" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+
+        <TextView style="@style/TimetableDay" android:text="Wednesday" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+        <TextView style="@style/TimetableCell" android:text="—" />
+    </GridLayout>
+
+    <TextView style="@style/LabMapSection" android:layout_width="match_parent" android:layout_height="15dp" android:layout_marginStart="24dp" android:layout_marginTop="604dp" android:layout_marginEnd="24dp" android:text="YOUR COURSES" android:letterSpacing="0" />
+    <TextView style="@style/LabMapText" android:layout_width="36dp" android:layout_height="28dp" android:layout_marginStart="24dp" android:layout_marginTop="634dp" android:background="@drawable/bg_badge_green" android:gravity="center" android:text="CA" android:textColor="@color/labmap_lime" android:textSize="12sp" android:textStyle="bold" />
+    <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="28dp" android:layout_marginStart="72dp" android:layout_marginTop="634dp" android:layout_marginEnd="24dp" android:gravity="center_vertical" android:text="Computer Archeticture" android:textSize="14sp" />
+    <TextView style="@style/LabMapText" android:layout_width="36dp" android:layout_height="28dp" android:layout_marginStart="24dp" android:layout_marginTop="676dp" android:background="@drawable/bg_badge_violet" android:gravity="center" android:text="OR" android:textColor="@color/labmap_violet" android:textSize="12sp" android:textStyle="bold" />
+    <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="28dp" android:layout_marginStart="72dp" android:layout_marginTop="676dp" android:layout_marginEnd="24dp" android:gravity="center_vertical" android:text="Operational research" android:textSize="14sp" />
+
+    <Button
+        android:id="@+id/campusDirectoryButton"
+        style="@style/LabMapButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="111dp"
+        android:text="CAMPUS DIRECTORY" />
+    <Button
+        android:id="@+id/currentRequestsButton"
+        style="@style/LabMapSecondaryButton"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="39dp"
+        android:text="Current requests"
+        android:textSize="14sp" />
+    </FrameLayout>
+</ScrollView>

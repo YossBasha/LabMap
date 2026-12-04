@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="labmap_background">#0B1014</color>
+    <color name="labmap_surface">#151E24</color>
+    <color name="labmap_surface_alt">#121A20</color>
+    <color name="labmap_surface_raised">#1E282F</color>
+    <color name="labmap_field">#0F171D</color>
+    <color name="labmap_border">#2A373D</color>
+    <color name="labmap_border_light">#34434C</color>
+    <color name="labmap_text">#F2F5EF</color>
+    <color name="labmap_text_soft">#A6B4BE</color>
+    <color name="labmap_text_muted">#B2C0C8</color>
+    <color name="labmap_lime">#B8F87B</color>
+    <color name="labmap_lime_ink">#15200E</color>
+    <color name="labmap_violet">#BBA8FF</color>
+    <color name="labmap_green_surface">#293D22</color>
+    <color name="labmap_green_card">#233027</color>
+    <color name="labmap_green_border">#3E5137</color>
+    <color name="labmap_orange">#FFC47C</color>
+    <color name="labmap_orange_surface">#3B2B1D</color>
+    <color name="labmap_violet_surface">#292438</color>
+    <color name="labmap_note_surface">#211F2D</color>
+    <color name="labmap_danger">#FFB4AB</color>
+    <color name="labmap_danger_surface">#2A1E21</color>
+    <color name="labmap_danger_border">#68434A</color>
+    <color name="labmap_home_indicator">#64716F</color>
+</resources>
