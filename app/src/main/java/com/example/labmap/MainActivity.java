@@ -1,12 +1,14 @@
 package com.example.labmap;
 
 import android.app.Dialog;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.Spinner;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.OnBackPressedCallback;
@@ -51,9 +53,7 @@ public class MainActivity extends AppCompatActivity {
             click(R.id.campusDirectoryButton, () -> showScreen(R.layout.activity_directory));
             click(R.id.currentRequestsButton, () -> showScreen(R.layout.activity_current_requests));
         } else if (layout == R.layout.activity_directory) {
-            click(R.id.backButton, () -> showScreen(R.layout.activity_schedule));
-            click(R.id.labACard, () -> showScreen(R.layout.activity_lab_details));
-            click(R.id.currentRequestsButton, () -> showScreen(R.layout.activity_current_requests));
+            setupDirectoryScreen();
         } else if (layout == R.layout.activity_lab_details) {
             click(R.id.backButton, () -> showScreen(R.layout.activity_directory));
             click(R.id.requestReservationButton, this::showRequestSentDialog);
@@ -65,6 +65,54 @@ public class MainActivity extends AppCompatActivity {
             click(R.id.backButton, () -> showScreen(profileReturnLayout));
             click(R.id.signOutButton, () -> showScreen(R.layout.activity_sign_in));
             configureReminderSpinner();
+        }
+    }
+
+    private void setupDirectoryScreen() {
+        click(R.id.backButton, () -> showScreen(R.layout.activity_schedule));
+        click(R.id.currentRequestsButton, () -> showScreen(R.layout.activity_current_requests));
+
+        click(R.id.chipGround, () -> selectFloor(0));
+        click(R.id.chipFloor1, () -> selectFloor(1));
+        click(R.id.chipFloor2, () -> selectFloor(2));
+        click(R.id.chipFloor3, () -> selectFloor(3));
+        click(R.id.chipFloor4, () -> selectFloor(4));
+
+        int[] cardIds = {
+                R.id.hall1Card, R.id.hall2Card, R.id.hall3Card, R.id.auditorium1Card,
+                R.id.labACard, R.id.lab1Card, R.id.lab2Card,
+                R.id.auditorium2Card, R.id.labBCard, R.id.lab3Card, R.id.lab4Card,
+                R.id.auditorium3Card, R.id.labCCard, R.id.lab5Card, R.id.lab6Card,
+                R.id.labDCard, R.id.lab7Card, R.id.lab8Card
+        };
+        for (int id : cardIds) {
+            click(id, () -> showScreen(R.layout.activity_lab_details));
+        }
+    }
+
+    private void selectFloor(int floorIndex) {
+        int[] chipIds = {R.id.chipGround, R.id.chipFloor1, R.id.chipFloor2, R.id.chipFloor3, R.id.chipFloor4};
+        int[] layoutIds = {R.id.groundFloorLayout, R.id.floor1Layout, R.id.floor2Layout, R.id.floor3Layout, R.id.floor4Layout};
+
+        for (int i = 0; i < 5; i++) {
+            TextView chip = findViewById(chipIds[i]);
+            View layout = findViewById(layoutIds[i]);
+
+            if (chip != null) {
+                if (i == floorIndex) {
+                    chip.setBackgroundResource(R.drawable.bg_chip_selected);
+                    chip.setTextColor(getResources().getColor(R.color.labmap_lime_ink, getTheme()));
+                    chip.setTypeface(null, Typeface.BOLD);
+                } else {
+                    chip.setBackgroundResource(R.drawable.bg_chip);
+                    chip.setTextColor(getResources().getColor(R.color.labmap_text_muted, getTheme()));
+                    chip.setTypeface(null, Typeface.NORMAL);
+                }
+            }
+
+            if (layout != null) {
+                layout.setVisibility(i == floorIndex ? View.VISIBLE : View.GONE);
+            }
         }
     }
 
@@ -105,7 +153,9 @@ public class MainActivity extends AppCompatActivity {
             window.setBackgroundDrawableResource(android.R.color.transparent);
         }
         Button done = dialog.findViewById(R.id.doneButton);
-        done.setOnClickListener(view -> dialog.dismiss());
+        if (done != null) {
+            done.setOnClickListener(view -> dialog.dismiss());
+        }
         dialog.show();
     }
 }
