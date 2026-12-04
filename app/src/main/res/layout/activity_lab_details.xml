@@ -12,77 +12,267 @@
         android:layout_width="match_parent"
         android:layout_height="917dp">
 
-    <include layout="@layout/view_app_header" />
+        <include layout="@layout/view_app_header" />
 
-    <TextView
-        android:id="@+id/backButton"
-        style="@style/LabMapTitle"
-        android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="112dp"
-        android:layout_marginEnd="24dp"
-        android:gravity="center_vertical"
-        android:text="← Lab A" />
+        <TextView
+            android:id="@+id/backButton"
+            style="@style/LabMapTitle"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="112dp"
+            android:layout_marginEnd="24dp"
+            android:gravity="center_vertical"
+            android:text="← Lab A" />
 
-    <TextView style="@style/LabMapBody" android:layout_width="match_parent" android:layout_height="20dp" android:layout_marginStart="24dp" android:layout_marginTop="170dp" android:layout_marginEnd="24dp" android:text="30 Workstations • General CS" />
+        <TextView
+            android:id="@+id/labSubtitleText"
+            style="@style/LabMapBody"
+            android:layout_width="match_parent"
+            android:layout_height="20dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="170dp"
+            android:layout_marginEnd="24dp"
+            android:text="30 Workstations • General CS" />
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="236dp"
-        android:layout_marginEnd="24dp"
-        android:orientation="horizontal">
-        <TextView style="@style/LabMapChip" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Sunday" android:textSize="11sp" />
-        <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <TextView style="@style/LabMapChipSelected" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Monday" android:textSize="11sp" />
-        <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <TextView style="@style/LabMapChip" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Tuesday" android:textSize="11sp" />
-        <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <TextView style="@style/LabMapChip" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Wednesday" android:textSize="10sp" />
-        <Space android:layout_width="6dp" android:layout_height="1dp" />
-        <TextView style="@style/LabMapChip" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:text="Thursday" android:textSize="10sp" />
-    </LinearLayout>
+        <!-- Day Selector Chips -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="236dp"
+            android:layout_marginEnd="24dp"
+            android:orientation="horizontal">
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="438dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="312dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/bg_card"
-        android:orientation="vertical"
-        android:padding="16dp">
-        <TextView style="@style/LabMapText" android:layout_width="match_parent" android:layout_height="48dp" android:gravity="start|center_vertical" android:paddingStart="4dp" android:text="Monday’s schedule" android:textSize="19sp" android:textStyle="bold" />
+            <TextView
+                android:id="@+id/chipSunday"
+                style="@style/LabMapChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Sunday"
+                android:textSize="11sp" />
 
-        <FrameLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp" android:background="@drawable/bg_slot">
-            <TextView style="@style/LabMapText" android:layout_width="206dp" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="14dp" android:text="9:00 AM – 11:00 AM" android:textSize="13sp" />
-            <TextView style="@style/LabMapText" android:layout_width="88dp" android:layout_height="28dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp" android:background="@drawable/bg_badge_orange" android:gravity="center" android:text="Occupied" android:textColor="@color/labmap_orange" android:textSize="11sp" android:textStyle="bold" />
-        </FrameLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp" android:background="@drawable/bg_slot">
-            <TextView style="@style/LabMapText" android:layout_width="206dp" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="14dp" android:text="11:00 AM – 1:00 PM" android:textSize="13sp" />
-            <TextView style="@style/LabMapText" android:layout_width="88dp" android:layout_height="28dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp" android:background="@drawable/bg_badge_orange" android:gravity="center" android:text="Occupied" android:textColor="@color/labmap_orange" android:textSize="11sp" android:textStyle="bold" />
-        </FrameLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp" android:background="@drawable/bg_slot_available">
-            <TextView style="@style/LabMapText" android:layout_width="206dp" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="14dp" android:text="1:00 PM – 3:00 PM" android:textSize="13sp" />
-            <TextView style="@style/LabMapText" android:layout_width="88dp" android:layout_height="28dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp" android:background="@drawable/bg_badge_green" android:gravity="center" android:text="Available" android:textColor="@color/labmap_lime" android:textSize="11sp" android:textStyle="bold" />
-        </FrameLayout>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="68dp" android:layout_marginTop="16dp" android:background="@drawable/bg_slot">
-            <TextView style="@style/LabMapText" android:layout_width="206dp" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="14dp" android:text="3:00 PM – 5:00 PM" android:textSize="13sp" />
-            <TextView style="@style/LabMapText" android:layout_width="88dp" android:layout_height="28dp" android:layout_gravity="end|center_vertical" android:layout_marginEnd="12dp" android:background="@drawable/bg_badge_green" android:gravity="center" android:text="Available" android:textColor="@color/labmap_lime" android:textSize="11sp" android:textStyle="bold" />
-        </FrameLayout>
-    </LinearLayout>
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
 
-    <Button
-        android:id="@+id/requestReservationButton"
-        style="@style/LabMapButton"
-        android:layout_width="match_parent"
-        android:layout_height="60dp"
-        android:layout_gravity="bottom"
-        android:layout_marginStart="24dp"
-        android:layout_marginEnd="24dp"
-        android:layout_marginBottom="39dp"
-        android:text="REQUEST RESERVATION" />
+            <TextView
+                android:id="@+id/chipMonday"
+                style="@style/LabMapChipSelected"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Monday"
+                android:textSize="11sp" />
+
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/chipTuesday"
+                style="@style/LabMapChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Tuesday"
+                android:textSize="11sp" />
+
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/chipWednesday"
+                style="@style/LabMapChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Wednesday"
+                android:textSize="10sp" />
+
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
+
+            <TextView
+                android:id="@+id/chipThursday"
+                style="@style/LabMapChip"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="Thursday"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Schedule Container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="438dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="312dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/dayScheduleTitleText"
+                style="@style/LabMapText"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="4dp"
+                android:text="Monday’s schedule"
+                android:textSize="19sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/slotsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <FrameLayout
+                    android:id="@+id/slot1"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_slot">
+
+                    <TextView
+                        android:id="@+id/slot1Text"
+                        style="@style/LabMapText"
+                        android:layout_width="206dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="14dp"
+                        android:text="9:00 AM – 11:00 AM"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/slot1Badge"
+                        style="@style/LabMapText"
+                        android:layout_width="88dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_orange"
+                        android:gravity="center"
+                        android:text="Occupied"
+                        android:textColor="@color/labmap_orange"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slot2"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_slot">
+
+                    <TextView
+                        android:id="@+id/slot2Text"
+                        style="@style/LabMapText"
+                        android:layout_width="206dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="14dp"
+                        android:text="11:00 AM – 1:00 PM"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/slot2Badge"
+                        style="@style/LabMapText"
+                        android:layout_width="88dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_orange"
+                        android:gravity="center"
+                        android:text="Occupied"
+                        android:textColor="@color/labmap_orange"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slot3"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_slot_available">
+
+                    <TextView
+                        android:id="@+id/slot3Text"
+                        style="@style/LabMapText"
+                        android:layout_width="206dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="14dp"
+                        android:text="1:00 PM – 3:00 PM"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/slot3Badge"
+                        style="@style/LabMapText"
+                        android:layout_width="88dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_green"
+                        android:gravity="center"
+                        android:text="Available"
+                        android:textColor="@color/labmap_lime"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+
+                <FrameLayout
+                    android:id="@+id/slot4"
+                    android:layout_width="match_parent"
+                    android:layout_height="68dp"
+                    android:layout_marginTop="16dp"
+                    android:background="@drawable/bg_slot_available">
+
+                    <TextView
+                        android:id="@+id/slot4Text"
+                        style="@style/LabMapText"
+                        android:layout_width="206dp"
+                        android:layout_height="match_parent"
+                        android:gravity="center_vertical"
+                        android:paddingStart="14dp"
+                        android:text="3:00 PM – 5:00 PM"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/slot4Badge"
+                        style="@style/LabMapText"
+                        android:layout_width="88dp"
+                        android:layout_height="28dp"
+                        android:layout_gravity="end|center_vertical"
+                        android:layout_marginEnd="12dp"
+                        android:background="@drawable/bg_badge_green"
+                        android:gravity="center"
+                        android:text="Available"
+                        android:textColor="@color/labmap_lime"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </FrameLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/requestReservationButton"
+            style="@style/LabMapButton"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:layout_marginBottom="39dp"
+            android:text="REQUEST RESERVATION" />
     </FrameLayout>
 </ScrollView>

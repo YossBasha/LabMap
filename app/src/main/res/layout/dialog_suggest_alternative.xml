@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/bg_dialog"
+    android:padding="24dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            style="@style/LabMapText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Suggest Alternative Lab"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/LabMapBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Select an available alternative room and send a note to the instructor."
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/LabMapSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="AVAILABLE ROOMS" />
+
+        <Spinner
+            android:id="@+id/alternativeRoomSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_field"
+            android:paddingStart="12dp"
+            android:popupBackground="@color/labmap_surface" />
+
+        <TextView
+            style="@style/LabMapSection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="ADMIN NOTE FOR INSTRUCTOR" />
+
+        <EditText
+            android:id="@+id/adminNoteInput"
+            style="@style/LabMapBody"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="8dp"
+            android:autofillHints=""
+            android:background="@drawable/bg_field"
+            android:gravity="top|start"
+            android:hint="Type note (e.g. Lab 3 is reserved, Lab B is equipped for your session)..."
+            android:inputType="textMultiLine"
+            android:padding="12dp"
+            android:textColorHint="#B8C4CB"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="20dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/cancelDialogButton"
+                style="@style/LabMapSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="CANCEL" />
+
+            <Space
+                android:layout_width="12dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/sendSuggestionButton"
+                style="@style/LabMapButton"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_weight="1"
+                android:text="SEND SUGGESTION" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

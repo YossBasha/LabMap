@@ -12,157 +12,248 @@
 
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="917dp">
+        android:layout_height="960dp">
 
-    <View
-        android:layout_width="160dp"
-        android:layout_height="360dp"
-        android:layout_gravity="end|top"
-        android:layout_marginEnd="-4dp"
-        android:layout_marginTop="-28dp"
-        android:alpha="0.07"
-        android:background="@drawable/bg_chip_selected"
-        android:rotation="22" />
+        <View
+            android:layout_width="160dp"
+            android:layout_height="360dp"
+            android:layout_gravity="end|top"
+            android:layout_marginEnd="-4dp"
+            android:layout_marginTop="-28dp"
+            android:alpha="0.07"
+            android:background="@drawable/bg_chip_selected"
+            android:rotation="22" />
 
-    <GridLayout
-        android:layout_width="90dp"
-        android:layout_height="90dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="92dp"
-        android:columnCount="3"
-        android:rowCount="3">
-        <View style="@style/LargeLogoTile" />
-        <View style="@style/LargeLogoTile" />
-        <View style="@style/LargeLogoTileDim" />
-        <View style="@style/LargeLogoTile" />
-        <View style="@style/LargeLogoTileViolet" />
-        <View style="@style/LargeLogoTile" />
-        <View style="@style/LargeLogoTileDim" />
-        <View style="@style/LargeLogoTile" />
-        <View style="@style/LargeLogoTile" />
-    </GridLayout>
-
-    <TextView
-        style="@style/LabMapText"
-        android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginStart="28dp"
-        android:layout_marginTop="204dp"
-        android:layout_marginEnd="28dp"
-        android:gravity="center_vertical"
-        android:text="LabMap"
-        android:textSize="46sp"
-        android:textStyle="bold" />
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="476dp"
-        android:layout_marginStart="24dp"
-        android:layout_marginTop="338dp"
-        android:layout_marginEnd="24dp"
-        android:background="@drawable/bg_card"
-        android:padding="24dp">
+        <GridLayout
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="70dp"
+            android:columnCount="3"
+            android:rowCount="3">
+            <View style="@style/LargeLogoTile" />
+            <View style="@style/LargeLogoTile" />
+            <View style="@style/LargeLogoTileDim" />
+            <View style="@style/LargeLogoTile" />
+            <View style="@style/LargeLogoTileViolet" />
+            <View style="@style/LargeLogoTile" />
+            <View style="@style/LargeLogoTileDim" />
+            <View style="@style/LargeLogoTile" />
+            <View style="@style/LargeLogoTile" />
+        </GridLayout>
 
         <TextView
             style="@style/LabMapText"
             android:layout_width="match_parent"
-            android:layout_height="38dp"
+            android:layout_height="64dp"
+            android:layout_marginStart="28dp"
+            android:layout_marginTop="170dp"
+            android:layout_marginEnd="28dp"
             android:gravity="center_vertical"
-            android:text="Welcome Back"
-            android:textSize="27sp"
+            android:text="LabMap"
+            android:textSize="46sp"
             android:textStyle="bold" />
 
-        <TextView
-            style="@style/LabMapBody"
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="18dp"
-            android:layout_marginTop="48dp"
-            android:text="Please sign in to access lab resources."
-            android:textSize="13sp" />
+            android:layout_height="640dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="250dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/bg_card"
+            android:padding="24dp">
 
-        <EditText
-            android:id="@+id/emailInput"
-            style="@style/LabMapBody"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="100dp"
-            android:autofillHints="emailAddress"
-            android:background="@drawable/bg_field"
-            android:drawableStart="@drawable/ic_email"
-            android:drawablePadding="12dp"
-            android:hint="University Email or ID"
-            android:inputType="textEmailAddress"
-            android:paddingHorizontal="16dp"
-            android:textColorHint="#B8C4CB"
-            android:textSize="14sp" />
+            <TextView
+                style="@style/LabMapText"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:gravity="center_vertical"
+                android:text="Welcome Back"
+                android:textSize="27sp"
+                android:textStyle="bold" />
 
-        <EditText
-            android:id="@+id/passwordInput"
-            style="@style/LabMapBody"
-            android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="174dp"
-            android:autofillHints="password"
-            android:background="@drawable/bg_field"
-            android:drawableStart="@drawable/ic_lock"
-            android:drawablePadding="12dp"
-            android:hint="Password"
-            android:inputType="textPassword"
-            android:paddingHorizontal="16dp"
-            android:textColorHint="#B8C4CB"
-            android:textSize="14sp" />
+            <TextView
+                style="@style/LabMapBody"
+                android:layout_width="match_parent"
+                android:layout_height="18dp"
+                android:layout_marginTop="44dp"
+                android:text="Please select your role and sign in."
+                android:textSize="13sp" />
 
-        <TextView
-            android:id="@+id/forgotPasswordButton"
-            style="@style/LabMapText"
-            android:layout_width="170dp"
-            android:layout_height="24dp"
-            android:layout_gravity="end|top"
-            android:layout_marginTop="240dp"
-            android:gravity="end|center_vertical"
-            android:text="Forgot Password?"
-            android:textColor="@color/labmap_lime"
-            android:textSize="12sp" />
+            <!-- Role Selector Chips -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="72dp"
+                android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/signInButton"
-            style="@style/LabMapButton"
-            android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:layout_marginTop="286dp"
-            android:text="SIGN IN" />
+                <TextView
+                    android:id="@+id/chipRoleStudent"
+                    style="@style/LabMapChipSelected"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="Student" />
 
-        <TextView
-            style="@style/LabMapBody"
-            android:layout_width="match_parent"
-            android:layout_height="20dp"
-            android:layout_marginTop="366dp"
-            android:gravity="center"
-            android:text="Quick biometric login"
-            android:textSize="12sp" />
+                <Space
+                    android:layout_width="6dp"
+                    android:layout_height="1dp" />
 
-        <ImageButton
-            android:id="@+id/fingerprintButton"
-            android:layout_width="42dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginStart="-32dp"
-            android:layout_marginTop="396dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="Fingerprint login"
-            android:src="@drawable/ic_lock"
-            app:tint="@color/labmap_lime" />
+                <TextView
+                    android:id="@+id/chipRoleInstructor"
+                    style="@style/LabMapChip"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="Instructor" />
 
-        <ImageButton
-            android:id="@+id/faceLoginButton"
-            android:layout_width="42dp"
-            android:layout_height="48dp"
-            android:layout_gravity="center_horizontal|top"
-            android:layout_marginStart="32dp"
-            android:layout_marginTop="396dp"
-            android:background="@android:color/transparent"
-            android:contentDescription="Face login"
-            android:src="@drawable/ic_camera" />
-    </FrameLayout>
+                <Space
+                    android:layout_width="6dp"
+                    android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/chipRoleAdmin"
+                    style="@style/LabMapChip"
+                    android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_weight="1"
+                    android:text="Admin" />
+            </LinearLayout>
+
+            <!-- Student Year Selector (shown when Student role selected) -->
+            <LinearLayout
+                android:id="@+id/yearSelectorLayout"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="122dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/chipSignInYear1"
+                    style="@style/LabMapChip"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Year 1"
+                    android:textSize="11sp" />
+
+                <Space android:layout_width="4dp" android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/chipSignInYear2"
+                    style="@style/LabMapChipSelected"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Year 2"
+                    android:textSize="11sp" />
+
+                <Space android:layout_width="4dp" android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/chipSignInYear3"
+                    style="@style/LabMapChip"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Year 3"
+                    android:textSize="11sp" />
+
+                <Space android:layout_width="4dp" android:layout_height="1dp" />
+
+                <TextView
+                    android:id="@+id/chipSignInYear4"
+                    style="@style/LabMapChip"
+                    android:layout_width="0dp"
+                    android:layout_height="36dp"
+                    android:layout_weight="1"
+                    android:text="Year 4"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <EditText
+                android:id="@+id/emailInput"
+                style="@style/LabMapBody"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="172dp"
+                android:autofillHints="emailAddress"
+                android:background="@drawable/bg_field"
+                android:drawableStart="@drawable/ic_email"
+                android:drawablePadding="12dp"
+                android:hint="University Email or ID"
+                android:inputType="textEmailAddress"
+                android:paddingHorizontal="16dp"
+                android:textColorHint="#B8C4CB"
+                android:textSize="14sp" />
+
+            <EditText
+                android:id="@+id/passwordInput"
+                style="@style/LabMapBody"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="240dp"
+                android:autofillHints="password"
+                android:background="@drawable/bg_field"
+                android:drawableStart="@drawable/ic_lock"
+                android:drawablePadding="12dp"
+                android:hint="Password"
+                android:inputType="textPassword"
+                android:paddingHorizontal="16dp"
+                android:textColorHint="#B8C4CB"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/forgotPasswordButton"
+                style="@style/LabMapText"
+                android:layout_width="170dp"
+                android:layout_height="24dp"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="304dp"
+                android:gravity="end|center_vertical"
+                android:text="Forgot Password?"
+                android:textColor="@color/labmap_lime"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/signInButton"
+                style="@style/LabMapButton"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="348dp"
+                android:text="SIGN IN" />
+
+            <TextView
+                style="@style/LabMapBody"
+                android:layout_width="match_parent"
+                android:layout_height="20dp"
+                android:layout_marginTop="424dp"
+                android:gravity="center"
+                android:text="Quick biometric login"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/fingerprintButton"
+                android:layout_width="42dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginStart="-32dp"
+                android:layout_marginTop="454dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Fingerprint login"
+                android:src="@drawable/ic_lock"
+                app:tint="@color/labmap_lime" />
+
+            <ImageButton
+                android:id="@+id/faceLoginButton"
+                android:layout_width="42dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center_horizontal|top"
+                android:layout_marginStart="32dp"
+                android:layout_marginTop="454dp"
+                android:background="@android:color/transparent"
+                android:contentDescription="Face login"
+                android:src="@drawable/ic_camera" />
+        </FrameLayout>
     </FrameLayout>
 </ScrollView>
