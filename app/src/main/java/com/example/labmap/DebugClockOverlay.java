@@ -165,14 +165,10 @@ public class DebugClockOverlay {
             }
 
             @Override
-            public void onStartTrackingTouch(SeekBar seekBar) {
-                // No-op
-            }
+            public void onStartTrackingTouch(SeekBar seekBar) {}
 
             @Override
-            public void onStopTrackingTouch(SeekBar seekBar) {
-                // No-op
-            }
+            public void onStopTrackingTouch(SeekBar seekBar) {}
         });
 
         modeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {

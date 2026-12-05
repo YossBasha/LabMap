@@ -1,5 +1,7 @@
 package com.example.labmap.repository;
 
+import com.example.labmap.DebugClockOverlay;
+import com.example.labmap.TimetableRepository;
 import com.example.labmap.model.ReservationRequest;
 import com.example.labmap.model.Room;
 import com.example.labmap.model.TimeSlot;
@@ -21,7 +23,6 @@ public class LabRepository {
 
     private LabRepository() {
         initRooms();
-        initSampleRequests();
     }
 
     public static synchronized LabRepository getInstance() {
@@ -29,35 +30,6 @@ public class LabRepository {
             instance = new LabRepository();
         }
         return instance;
-    }
-
-    public List<Room> getRoomsForFloor(int floor) {
-        List<Room> result = new ArrayList<>();
-        for (Room room : roomMap.values()) {
-            if (room.getFloor() == floor) {
-                result.add(room);
-            }
-        }
-        return result;
-    }
-
-    public List<Room> searchRooms(int floor, String query, boolean availableOnly) {
-        List<Room> result = new ArrayList<>();
-        String lowerQuery = query == null ? "" : query.trim().toLowerCase();
-        for (Room room : roomMap.values()) {
-            if (floor >= 0 && room.getFloor() != floor) {
-                continue;
-            }
-            if (availableOnly && !room.isAvailable()) {
-                continue;
-            }
-            if (lowerQuery.isEmpty()
-                    || room.getName().toLowerCase().contains(lowerQuery)
-                    || room.getSubtitle().toLowerCase().contains(lowerQuery)) {
-                result.add(room);
-            }
-        }
-        return result;
     }
 
     public Room getRoomById(String id) {
@@ -73,14 +45,47 @@ public class LabRepository {
         return new ArrayList<>(reservationRequests);
     }
 
-    public void addReservationRequest(String roomId, String day, String timeSlotText) {
-        addReservationRequestWithInstructor(roomId, day, timeSlotText, "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
+    public List<ReservationRequest> getRequestsForInstructor(String email) {
+        checkAndMarkConflicts();
+        List<ReservationRequest> result = new ArrayList<>();
+        if (email == null) return result;
+        for (ReservationRequest req : reservationRequests) {
+            if (email.equalsIgnoreCase(req.getInstructorEmail())) {
+                result.add(req);
+            }
+        }
+        return result;
     }
 
-    public void addReservationRequestWithInstructor(String roomId, String day, String timeSlotText, String instructorName, String instructorEmail) {
+    public ReservationRequest addReservationRequestWithInstructor(String roomId, String day, String timeSlotText, String instructorName, String instructorEmail) {
         Room room = getRoomById(roomId);
         String roomName = room != null ? room.getName() : "Lab A";
         String subtitle = room != null ? "Floor " + room.getFloor() + " • " + room.getSubtitle() : "Floor 1 • General CS";
+
+        // Replace existing pending request from the same instructor for the exact same day & slot
+        for (int i = 0; i < reservationRequests.size(); i++) {
+            ReservationRequest existing = reservationRequests.get(i);
+            if ("Pending".equalsIgnoreCase(existing.getStatus())
+                    && existing.getInstructorEmail().equalsIgnoreCase(instructorEmail)
+                    && existing.getDay().equalsIgnoreCase(day)
+                    && existing.getTimeSlot().equalsIgnoreCase(timeSlotText)) {
+                ReservationRequest replacement = new ReservationRequest(
+                        existing.getId(),
+                        roomId,
+                        roomName,
+                        subtitle,
+                        day,
+                        timeSlotText,
+                        "Pending",
+                        "Awaiting admin review",
+                        instructorName,
+                        instructorEmail
+                );
+                reservationRequests.set(i, replacement);
+                checkAndMarkConflicts();
+                return replacement;
+            }
+        }
 
         String id = String.format(Locale.US, "%02d", requestIdCounter.getAndIncrement());
         ReservationRequest request = new ReservationRequest(
@@ -97,6 +102,19 @@ public class LabRepository {
         );
         reservationRequests.add(0, request);
         checkAndMarkConflicts();
+        return request;
+    }
+
+    private int inferTargetYearLevel(TimetableRepository.TimetableSeed seed, int fallbackYear) {
+        if (fallbackYear > 0) return fallbackYear;
+        if (seed != null && seed.track != null) {
+            String t = seed.track.trim().toUpperCase(Locale.ROOT);
+            if (t.startsWith("Y1")) return 1;
+            if (t.startsWith("Y2")) return 2;
+            if (t.startsWith("Y4")) return 4;
+            if ("CS".equals(t) || "IT".equals(t) || "IS".equals(t) || "BIO".equals(t)) return 3;
+        }
+        return 0; // Broadcast to all years if unknown
     }
 
     public void approveReservationRequest(String requestId) {
@@ -105,7 +123,6 @@ public class LabRepository {
                 req.setStatus("Approved");
                 req.setNote("Approved by Department Admin");
 
-                // Mark slot in room as occupied
                 Room room = getRoomById(req.getRoomId());
                 if (room != null) {
                     List<TimeSlot> slots = room.getSlotsForDay(req.getDay());
@@ -117,6 +134,54 @@ public class LabRepository {
                             }
                         }
                     }
+                }
+
+                if (req.isRescheduleRequest()) {
+                    TimetableRepository.TimetableSeed moved =
+                            TimetableRepository.getInstance().rescheduleClass(
+                                    req.getFromRoomName(),
+                                    req.getFromDay(),
+                                    req.getFromTimeSlot(),
+                                    req.getClassTitle(),
+                                    req.getRoomName(),
+                                    req.getDay(),
+                                    req.getTimeSlot(),
+                                    req.getInstructorName(),
+                                    req.getInstructorEmail()
+                            );
+                    String subj = moved != null ? moved.course : (req.getClassTitle() != null ? req.getClassTitle() : "Class");
+                    String dept = (moved != null && !moved.track.startsWith("Y")) ? moved.track : "";
+                    String sec = moved != null ? moved.sessionType : "";
+                    int targetYear = inferTargetYearLevel(moved, req.getTargetYearLevel());
+                    String msg = subj + (sec.isEmpty() ? "" : " (" + sec + (dept.isEmpty() ? "" : " " + dept) + ")")
+                            + " moved from " + req.getFromRoomName() + " (" + req.getFromDay() + " • " + req.getFromTimeSlot() + ")"
+                            + " to " + req.getRoomName() + " (" + req.getDay() + " • " + req.getTimeSlot() + ").";
+                    StudentRepository.getInstance().addScheduleUpdate(subj, msg, targetYear, dept, sec);
+                } else if (req.isCancellationRequest()) {
+                    TimetableRepository.TimetableSeed cancelled =
+                            TimetableRepository.getInstance().cancelClass(
+                                    req.getFromRoomName(),
+                                    req.getFromDay(),
+                                    req.getFromTimeSlot(),
+                                    req.getClassTitle()
+                            );
+                    String subj = cancelled != null ? cancelled.course : (req.getClassTitle() != null ? req.getClassTitle() : "Class");
+                    String dept = (cancelled != null && !cancelled.track.startsWith("Y")) ? cancelled.track : "";
+                    String sec = cancelled != null ? cancelled.sessionType : "";
+                    int targetYear = inferTargetYearLevel(cancelled, req.getTargetYearLevel());
+                    String msg = subj + (sec.isEmpty() ? "" : " (" + sec + (dept.isEmpty() ? "" : " " + dept) + ")")
+                            + " session in " + req.getFromRoomName()
+                            + " (" + req.getFromDay() + " • " + req.getFromTimeSlot() + ") has been cancelled.";
+                    StudentRepository.getInstance().addScheduleUpdate(subj, msg, targetYear, dept, sec);
+                } else {
+                    TimetableRepository.getInstance().bookRoomSlot(
+                            req.getRoomName(),
+                            req.getDay(),
+                            req.getTimeSlot(),
+                            req.getNote(),
+                            req.getInstructorName(),
+                            req.getInstructorEmail()
+                    );
                 }
                 break;
             }
@@ -161,10 +226,6 @@ public class LabRepository {
         checkAndMarkConflicts();
     }
 
-    public int getActiveRequestCount() {
-        return reservationRequests.size();
-    }
-
     public int getPendingCount() {
         int count = 0;
         for (ReservationRequest req : reservationRequests) {
@@ -185,14 +246,21 @@ public class LabRepository {
         return count;
     }
 
-    public int getAvailableRoomsCount() {
+    public int getAvailableRoomsCount(DebugClockOverlay clock) {
+        TimetableRepository repo = TimetableRepository.getInstance();
         int count = 0;
         for (Room room : roomMap.values()) {
-            if (room.isAvailable()) {
+            if (!room.isAvailable()) continue;
+            String live = repo.getLiveRoomDirectoryStatus(room.getName(), clock);
+            if ("Available".equalsIgnoreCase(live)) {
                 count++;
             }
         }
         return count;
+    }
+
+    public int getAvailableRoomsCount() {
+        return getAvailableRoomsCount(null);
     }
 
     public void checkAndMarkConflicts() {
@@ -202,13 +270,7 @@ public class LabRepository {
             req.setHasConflict(false);
             if ("Pending".equalsIgnoreCase(req.getStatus())) {
                 String key = req.getRoomId() + "_" + req.getDay() + "_" + req.getTimeSlot();
-                if (!slotGroupMap.containsKey(key)) {
-                    slotGroupMap.put(key, new ArrayList<>());
-                }
-                List<ReservationRequest> group = slotGroupMap.get(key);
-                if (group != null) {
-                    group.add(req);
-                }
+                slotGroupMap.computeIfAbsent(key, k -> new ArrayList<>()).add(req);
             }
         }
 
@@ -222,33 +284,28 @@ public class LabRepository {
     }
 
     private void initRooms() {
-        // Ground Floor
         addRoom("hall_1", "Hall 1", 0, "120 Seats • General Lectures", true, "Available");
-        addRoom("hall_2", "Hall 2", 0, "100 Seats • Free at 2:00 PM", false, "In Use");
+        addRoom("hall_2", "Hall 2", 0, "100 Seats • General Lectures", true, "Available");
         addRoom("hall_3", "Hall 3", 0, "150 Seats • Large Lectures", true, "Available");
         addRoom("auditorium_1", "Auditorium 1", 0, "300 Seats • Main Events", true, "Available");
 
-        // Floor 1
         addRoom("lab_a", "Lab A", 1, "30 Workstations • General CS", true, "Available");
-        addRoom("lab_1", "Lab 1", 1, "25 Workstations • Free at 4:00 PM", false, "In Use");
+        addRoom("lab_1", "Lab 1", 1, "25 Workstations • General Lab", true, "Available");
         addRoom("lab_2", "Lab 2", 1, "30 Workstations • Linux & Networking", true, "Available");
 
-        // Floor 2
         addRoom("auditorium_2", "Auditorium 2", 2, "200 Seats • Multimedia", true, "Available");
         addRoom("lab_b", "Lab B", 2, "30 Workstations • AI & Data Science", true, "Available");
-        addRoom("lab_3", "Lab 3", 2, "28 Workstations • Free at 3:00 PM", false, "In Use");
+        addRoom("lab_3", "Lab 3", 2, "28 Workstations • General Lab", true, "Available");
         addRoom("lab_4", "Lab 4", 2, "30 Workstations • Software Eng.", true, "Available");
 
-        // Floor 3
-        addRoom("auditorium_3", "Auditorium 3", 3, "250 Seats • Free at 5:00 PM", false, "In Use");
+        addRoom("auditorium_3", "Auditorium 3", 3, "250 Seats • Large Lectures", true, "Available");
         addRoom("lab_c", "Lab C", 3, "32 Workstations • High Performance", true, "Available");
         addRoom("lab_5", "Lab 5", 3, "30 Workstations • Cybersecurity", true, "Available");
-        addRoom("lab_6", "Lab 6", 3, "25 Workstations • Free at 1:00 PM", false, "In Use");
+        addRoom("lab_6", "Lab 6", 3, "25 Workstations • General Lab", true, "Available");
 
-        // Floor 4
         addRoom("lab_d", "Lab D", 4, "30 Workstations • Embedded Systems", true, "Available");
         addRoom("lab_7", "Lab 7", 4, "28 Workstations • Robotics & IoT", true, "Available");
-        addRoom("lab_8", "Lab 8", 4, "25 Workstations • Free at 4:00 PM", false, "In Use");
+        addRoom("lab_8", "Lab 8", 4, "25 Workstations • General Lab", true, "Available");
     }
 
     private void addRoom(String id, String name, int floor, String subtitle, boolean isAvailable, String statusText) {
@@ -263,69 +320,12 @@ public class LabRepository {
 
         for (String day : days) {
             List<TimeSlot> slots = new ArrayList<>();
-            if (isAvailable) {
-                slots.add(new TimeSlot(day + "_1", "9:00 AM – 11:00 AM", false, "Available"));
-                slots.add(new TimeSlot(day + "_2", "11:00 AM – 1:00 PM", false, "Available"));
-                slots.add(new TimeSlot(day + "_3", "1:00 PM – 3:00 PM", false, "Available"));
-                slots.add(new TimeSlot(day + "_4", "3:00 PM – 5:00 PM", false, "Available"));
-            } else {
-                slots.add(new TimeSlot(day + "_1", "9:00 AM – 11:00 AM", true, "Occupied"));
-                slots.add(new TimeSlot(day + "_2", "11:00 AM – 1:00 PM", true, "Occupied"));
-                slots.add(new TimeSlot(day + "_3", "1:00 PM – 3:00 PM", false, "Available"));
-                slots.add(new TimeSlot(day + "_4", "3:00 PM – 5:00 PM", false, "Available"));
-            }
+            slots.add(new TimeSlot(day + "_1", "9:00 AM – 11:00 AM", !isAvailable, isAvailable ? "Available" : "Occupied"));
+            slots.add(new TimeSlot(day + "_2", "11:00 AM – 1:00 PM", !isAvailable, isAvailable ? "Available" : "Occupied"));
+            slots.add(new TimeSlot(day + "_3", "1:00 PM – 3:00 PM", false, "Available"));
+            slots.add(new TimeSlot(day + "_4", "3:00 PM – 5:00 PM", false, "Available"));
             map.put(day, slots);
         }
         return map;
-    }
-
-    private void initSampleRequests() {
-        // Request 1: Eng. Sarah Johnson for Lab 3
-        ReservationRequest req1 = new ReservationRequest(
-                "01",
-                "lab_3",
-                "Lab 3",
-                "Floor 2 • 28 Workstations",
-                "Wednesday",
-                "10:00 AM – 1:00 PM",
-                "Pending",
-                "Requesting Lab 3 for Computer Networks practical midterm exam.",
-                "Eng. Sarah Johnson",
-                "sarah.j@fci.kfs.edu.eg"
-        );
-
-        // Request 2: Conflicting request by Eng. Mohamed Hassan for the SAME lab and slot!
-        ReservationRequest req2 = new ReservationRequest(
-                "02",
-                "lab_3",
-                "Lab 3",
-                "Floor 2 • 28 Workstations",
-                "Wednesday",
-                "10:00 AM – 1:00 PM",
-                "Pending",
-                "Requesting Lab 3 for Operational Research lab section extra practice.",
-                "Eng. Mohamed Hassan",
-                "m.hassan@fci.kfs.edu.eg"
-        );
-
-        // Request 3: Eng. Tariq Mansour for Lab B
-        ReservationRequest req3 = new ReservationRequest(
-                "03",
-                "lab_b",
-                "Lab B",
-                "Floor 2 • 30 Workstations",
-                "Monday",
-                "1:00 PM – 3:00 PM",
-                "Pending",
-                "Requesting Lab B for AI lab project demonstrations.",
-                "Eng. Tariq Mansour",
-                "tariq.m@fci.kfs.edu.eg"
-        );
-
-        reservationRequests.add(req1);
-        reservationRequests.add(req2);
-        reservationRequests.add(req3);
-        requestIdCounter.set(4);
-        checkAndMarkConflicts();
     }
 }

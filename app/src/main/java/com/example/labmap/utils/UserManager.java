@@ -36,6 +36,18 @@ public class UserManager {
                 .apply();
     }
 
+    public static void loginInstructor(Context context, String email, String fullName) {
+        String name = (fullName != null && !fullName.trim().isEmpty())
+                ? fullName.trim()
+                : extractNameFromEmail(email, "Instructor");
+        getPrefs(context).edit()
+                .putBoolean(KEY_LOGGED_IN, true)
+                .putString(KEY_ROLE, ROLE_INSTRUCTOR)
+                .putString(KEY_EMAIL, email)
+                .putString(KEY_NAME, name)
+                .apply();
+    }
+
     public static void loginStudent(Context context, String email, int yearLevel, String studentId) {
         String name = extractNameFromEmail(email, "Student");
         getPrefs(context).edit()
@@ -48,8 +60,34 @@ public class UserManager {
                 .apply();
     }
 
+    public static void loginStudent(Context context, String email, String fullName, int yearLevel, String studentId) {
+        String name = (fullName != null && !fullName.trim().isEmpty())
+                ? fullName.trim()
+                : extractNameFromEmail(email, "Student");
+        getPrefs(context).edit()
+                .putBoolean(KEY_LOGGED_IN, true)
+                .putString(KEY_ROLE, ROLE_STUDENT)
+                .putString(KEY_EMAIL, email)
+                .putString(KEY_NAME, name)
+                .putInt(KEY_YEAR_LEVEL, yearLevel)
+                .putString(KEY_STUDENT_ID, studentId)
+                .apply();
+    }
+
     public static void loginAdmin(Context context, String email) {
         String name = "Dr. Ahmed Hassan (Dept. Head)";
+        getPrefs(context).edit()
+                .putBoolean(KEY_LOGGED_IN, true)
+                .putString(KEY_ROLE, ROLE_ADMIN)
+                .putString(KEY_EMAIL, email)
+                .putString(KEY_NAME, name)
+                .apply();
+    }
+
+    public static void loginAdmin(Context context, String email, String fullName) {
+        String name = (fullName != null && !fullName.trim().isEmpty())
+                ? fullName.trim()
+                : "Dr. Ahmed Hassan (Dept. Head)";
         getPrefs(context).edit()
                 .putBoolean(KEY_LOGGED_IN, true)
                 .putString(KEY_ROLE, ROLE_ADMIN)
@@ -80,9 +118,9 @@ public class UserManager {
         if (isAdmin(context)) {
             return getPrefs(context).getString(KEY_EMAIL, "admin@fci.kfs.edu.eg");
         } else if (isStudent(context)) {
-            return getPrefs(context).getString(KEY_EMAIL, "alex.morgan@fci.kfs.edu.eg");
+            return getPrefs(context).getString(KEY_EMAIL, "student.y2@fci.kfs.edu.eg");
         } else {
-            return getPrefs(context).getString(KEY_EMAIL, "instructor.acc_example@fci.kfs.edu.eg");
+            return getPrefs(context).getString(KEY_EMAIL, "sarah.j@fci.kfs.edu.eg");
         }
     }
 
@@ -90,9 +128,9 @@ public class UserManager {
         if (isAdmin(context)) {
             return getPrefs(context).getString(KEY_NAME, "Dr. Ahmed Hassan (Dept. Head)");
         } else if (isStudent(context)) {
-            return getPrefs(context).getString(KEY_NAME, "Alex Morgan");
+            return getPrefs(context).getString(KEY_NAME, "Student");
         } else {
-            return getPrefs(context).getString(KEY_NAME, "Dr. Sarah Johnson");
+            return getPrefs(context).getString(KEY_NAME, "Eng. Sarah Johnson");
         }
     }
 

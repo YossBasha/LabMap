@@ -1,47 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Core LabMap surface, text & status colors -->
-    <color name="labmap_background">#0D110F</color>
-    <color name="labmap_surface">#151B18</color>
-    <color name="labmap_surface_raised">#1B221E</color>
-    <color name="labmap_field">#121714</color>
-    <color name="labmap_border">#26302A</color>
-    <color name="labmap_border_light">#37453D</color>
-
-    <color name="labmap_green_surface">#1C2B1E</color>
-    <color name="labmap_green_card">#17261B</color>
-    <color name="labmap_green_border">#3A662E</color>
-
-    <color name="labmap_orange_surface">#362516</color>
-    <color name="labmap_violet_surface">#291E3D</color>
-    <color name="labmap_note_surface">#18201C</color>
-
-    <color name="labmap_text">#F2F5F3</color>
-    <color name="labmap_text_soft">#C7D0CA</color>
-    <color name="labmap_text_muted">#9AA59E</color>
-
+    <color name="labmap_background">#0B1014</color>
+    <color name="labmap_surface">#151E24</color>
+    <color name="labmap_surface_alt">#121A20</color>
+    <color name="labmap_surface_raised">#1E282F</color>
+    <color name="labmap_field">#0F171D</color>
+    <color name="labmap_border">#2A373D</color>
+    <color name="labmap_border_light">#34434C</color>
+    <color name="labmap_text">#F2F5EF</color>
+    <color name="labmap_text_soft">#A6B4BE</color>
+    <color name="labmap_text_muted">#B2C0C8</color>
     <color name="labmap_lime">#B8F87B</color>
-    <color name="labmap_lime_ink">#111613</color>
-    <color name="labmap_violet">#C7A6FF</color>
-    <color name="labmap_orange">#FFB570</color>
-    <color name="labmap_danger">#E55353</color>
-    <color name="labmap_danger_surface">#381A1C</color>
-    <color name="labmap_danger_border">#FF7B7B</color>
+    <color name="labmap_lime_ink">#15200E</color>
+    <color name="labmap_violet">#BBA8FF</color>
+    <color name="labmap_green_surface">#293D22</color>
+    <color name="labmap_green_card">#233027</color>
+    <color name="labmap_green_border">#3E5137</color>
+    <color name="labmap_orange">#FFC47C</color>
+    <color name="labmap_orange_surface">#3B2B1D</color>
+    <color name="labmap_violet_surface">#292438</color>
+    <color name="labmap_note_surface">#211F2D</color>
+    <color name="labmap_danger">#FFB4AB</color>
+    <color name="labmap_danger_surface">#2A1E21</color>
+    <color name="labmap_danger_border">#68434A</color>
+    <color name="labmap_home_indicator">#64716F</color>
 
-    <!-- Course block & badge palette -->
-    <color name="course_green_fill">#243A22</color>
-    <color name="course_green_stroke">#558B3A</color>
+    <!-- Course accent colors used in MainActivity -->
     <color name="course_green_text">#B8F87B</color>
-
-    <color name="course_purple_fill">#2D2242</color>
-    <color name="course_purple_stroke">#7A57B8</color>
-    <color name="course_purple_text">#C7A6FF</color>
-
-    <color name="course_teal_fill">#1B333D</color>
-    <color name="course_teal_stroke">#3B849E</color>
-    <color name="course_teal_text">#7CE0FF</color>
-
-    <color name="course_amber_fill">#3D271B</color>
-    <color name="course_amber_stroke">#A66038</color>
-    <color name="course_amber_text">#FFB570</color>
+    <color name="course_purple_text">#BBA8FF</color>
+    <color name="course_teal_text">#7CE8D8</color>
+    <color name="course_amber_text">#FFC47C</color>
+    <color name="transparent">#00000000</color>
 </resources>

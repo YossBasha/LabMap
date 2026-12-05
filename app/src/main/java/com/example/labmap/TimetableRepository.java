@@ -125,6 +125,15 @@ public class TimetableRepository {
     private final List<TimetableSeed> allSeeds = new ArrayList<>();
     private InstructorAccount currentInstructor;
 
+    private static TimetableRepository instance;
+
+    public static synchronized TimetableRepository getInstance() {
+        if (instance == null) {
+            instance = new TimetableRepository();
+        }
+        return instance;
+    }
+
     public TimetableRepository() {
         init();
     }
@@ -133,6 +142,15 @@ public class TimetableRepository {
         accountsByEmail.clear();
         accountList.clear();
         allSeeds.clear();
+
+        // Admin account for sign-in flow
+        addAccount("ADM01", "admin@fci.kfs.edu.eg", "Dept. Head Admin", "Admin");
+
+        addAccount("INS01", "instructor.acc_example@fci.kfs.edu.eg", "Dr. Sarah Johnson", "Professor");
+        addAccount("INS02", "sarah.j@fci.kfs.edu.eg", "Eng. Sarah Johnson", "Teaching Assistant");
+        seed("Y2", 0, 0, "Lab 4", "Computer Architecture", "Sec 1 IT", "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
+        seed("Y2", 1, 1, "Hall 3", "Operational Research", "All IT", "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
+        seed("Y2", 2, 0, "Hall 1", "Computer Architecture", "Sec 2 IT", "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
 
         // Professors & Doctors
         addAccount("P01", "reda.mabrouk@labmap.edu", "أ.م.د/ رضا مبروك", "Professor");
@@ -207,6 +225,7 @@ public class TimetableRepository {
 
         seed("CS", 3, 0, "Auditorium 3", "شبكات الحاسب", "Lecture", "د/ انراب", "enrab@labmap.edu");
         seed("CS", 3, 1, "Auditorium 2", "معماريات الحاسب", "Lecture", "د/ مصطفى البار", "mostafa.elbar@labmap.edu");
+        seed("CS", 3, 2, "Lab A", "هندسة البرمجيات", "Sec 4", "م/ منار الحسيني", "manar.elhosseiny@labmap.edu");
         seed("CS", 3, 2, "Lab 7", "الرسم بالحاسب", "Sec 3", "م/ هبه الرحمن", "heba.elrahman@labmap.edu");
         seed("CS", 3, 2, "Lab B", "الرسم بالحاسب", "Sec 4", "م/ صفاء", "safa@labmap.edu");
         seed("CS", 3, 3, "Auditorium 3", "بحوث عمليات", "Lecture", "د/ مصطفى البار", "mostafa.elbar@labmap.edu");
@@ -264,6 +283,22 @@ public class TimetableRepository {
         seed("IS", 3, 1, "Auditorium 2", "معماريات الحاسب", "Lecture", "د/ مصطفى البار", "mostafa.elbar@labmap.edu");
         seed("IS", 3, 3, "Auditorium 3", "بحوث عمليات", "Lecture", "د/ مصطفى البار", "mostafa.elbar@labmap.edu");
 
+        // --- Year 1, Year 2, Year 4 baseline seeds so room availability & instructor views stay consistent ---
+        seed("Y1", 0, 0, "Auditorium 1", "Programming Fundamentals", "Lecture", "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
+        seed("Y1", 0, 2, "Lab A", "Programming Fundamentals", "Sec 1", "Eng. Sarah Johnson", "sarah.j@fci.kfs.edu.eg");
+        seed("Y1", 1, 1, "Hall 1", "Digital Logic Design", "Lecture", "Eng. Ahmed Ali", "ahmed.ali@fci.kfs.edu.eg");
+        seed("Y1", 2, 0, "Lab 2", "Digital Logic Design", "Sec 1", "Eng. Ahmed Ali", "ahmed.ali@fci.kfs.edu.eg");
+        seed("Y1", 3, 1, "Lab 1", "Programming Fundamentals", "Sec 3", "Eng. Hassan Mahmoud", "hassan.m@fci.kfs.edu.eg");
+
+        seed("Y2", 0, 3, "Lab D", "Computer Architecture", "Sec 3 CS", "Eng. Omar Farouk", "omar.f@fci.kfs.edu.eg");
+        seed("Y2", 2, 2, "Auditorium 2", "Data Structures & Algorithms", "Lecture", "Eng. Layla Ibrahim", "layla.i@fci.kfs.edu.eg");
+        seed("Y2", 3, 1, "Lab B", "Data Structures & Algorithms", "Sec 1", "Eng. Layla Ibrahim", "layla.i@fci.kfs.edu.eg");
+
+        seed("Y4", 0, 1, "Auditorium 3", "Artificial Intelligence", "Lecture", "Eng. Youssef Nabil", "youssef.n@fci.kfs.edu.eg");
+        seed("Y4", 1, 0, "Lab B", "Artificial Intelligence", "Sec 1", "Eng. Youssef Nabil", "youssef.n@fci.kfs.edu.eg");
+        seed("Y4", 2, 2, "Auditorium 1", "Cybersecurity & Cryptography", "Lecture", "Eng. Rania Hamdy", "rania.h@fci.kfs.edu.eg");
+        seed("Y4", 3, 2, "Lab 5", "Cybersecurity & Cryptography", "Sec 1", "Eng. Rania Hamdy", "rania.h@fci.kfs.edu.eg");
+
         currentInstructor = accountsByEmail.get("manar.elhosseiny@labmap.edu");
         if (currentInstructor == null && !accountList.isEmpty()) {
             currentInstructor = accountList.get(0);
@@ -300,35 +335,11 @@ public class TimetableRepository {
     public List<ScheduledClassItem> getCurrentInstructorClasses() {
         List<ScheduledClassItem> result = new ArrayList<>();
         if (currentInstructor == null) return result;
-
-        Map<String, ScheduledClassItem> mergedBySlotAndClass = new LinkedHashMap<>();
         for (TimetableSeed seed : allSeeds) {
-            if (!seed.instructorEmail.equalsIgnoreCase(currentInstructor.email)) continue;
-
-            String key = seed.day + "|" + seed.slot + "|"
-                    + seed.room.trim().toLowerCase(Locale.ROOT) + "|"
-                    + seed.course.trim() + "|"
-                    + seed.sessionType.trim().toLowerCase(Locale.ROOT);
-
-            ScheduledClassItem existing = mergedBySlotAndClass.get(key);
-            if (existing == null) {
-                mergedBySlotAndClass.put(key, new ScheduledClassItem(seed));
-            } else if (!existing.track.contains(seed.track)) {
-                TimetableSeed combined = new TimetableSeed(
-                        existing.track + "/" + seed.track,
-                        existing.day,
-                        existing.slot,
-                        existing.room,
-                        existing.course,
-                        existing.sessionType,
-                        existing.instructorName,
-                        existing.instructorEmail
-                );
-                mergedBySlotAndClass.put(key, new ScheduledClassItem(combined));
+            if (seed.instructorEmail.equalsIgnoreCase(currentInstructor.email)) {
+                result.add(new ScheduledClassItem(seed));
             }
         }
-
-        result.addAll(mergedBySlotAndClass.values());
         return result;
     }
 
@@ -525,5 +536,148 @@ public class TimetableRepository {
 
     private String formatWithSuffix(String base, String suffix) {
         return base.isEmpty() ? suffix : base + " • " + suffix;
+    }
+
+    public List<ScheduledClassItem> getStudentClassesForYear(int yearLevel) {
+        return getStudentClassesForYear(yearLevel, "CS", "");
+    }
+
+    public List<ScheduledClassItem> getStudentClassesForYear(int yearLevel, String department, String section) {
+        List<ScheduledClassItem> result = new ArrayList<>();
+        if (yearLevel == 3) {
+            String targetTrack = (department != null && !department.trim().isEmpty()) ? department.trim() : "CS";
+            String normSec = section != null ? section.trim().toLowerCase(Locale.ROOT) : "";
+            String secNum = normSec.replace("sec", "").trim();
+
+            for (TimetableSeed seed : allSeeds) {
+                if (!targetTrack.equalsIgnoreCase(seed.track)) continue;
+                if (!secNum.isEmpty()) {
+                    String st = seed.sessionType != null ? seed.sessionType.toLowerCase(Locale.ROOT) : "";
+                    boolean isLecture = st.contains("lecture") || st.contains("all");
+                    boolean matchesSec = st.contains("sec " + secNum) || st.contains("sec" + secNum)
+                            || (st.contains("1-3") && ("1".equals(secNum) || "2".equals(secNum) || "3".equals(secNum)))
+                            || (st.contains("1-4") && ("1".equals(secNum) || "2".equals(secNum) || "3".equals(secNum) || "4".equals(secNum)))
+                            || (st.contains("2-3") && ("2".equals(secNum) || "3".equals(secNum)));
+                    if (!isLecture && !matchesSec) continue;
+                }
+                result.add(new ScheduledClassItem(seed));
+            }
+            return result;
+        }
+
+        String yearTrack = "Y" + yearLevel;
+        for (TimetableSeed seed : allSeeds) {
+            if (yearTrack.equalsIgnoreCase(seed.track)) {
+                result.add(new ScheduledClassItem(seed));
+            }
+        }
+        return result;
+    }
+
+    public List<ScheduledClassItem> getAllScheduledClasses() {
+        List<ScheduledClassItem> result = new ArrayList<>();
+        for (TimetableSeed seed : allSeeds) {
+            result.add(new ScheduledClassItem(seed));
+        }
+        return result;
+    }
+
+    public static int parseDayIndex(String dayName) {
+        if (dayName == null) return 0;
+        switch (dayName.trim().toLowerCase(Locale.ROOT)) {
+            case "sunday": return 0;
+            case "monday": return 1;
+            case "tuesday": return 2;
+            case "wednesday": return 3;
+            case "thursday": return 4;
+            default: return 0;
+        }
+    }
+
+    public static int parseSlotIndex(String slotTime) {
+        if (slotTime == null) return 0;
+        String s = slotTime.trim();
+        if (s.startsWith("9:00") || s.startsWith("9 AM")) return 0;
+        if (s.startsWith("11:00") || s.startsWith("11 AM")) return 1;
+        if (s.startsWith("1:00") || s.startsWith("1 PM") || s.startsWith("13:00")) return 2;
+        if (s.startsWith("3:00") || s.startsWith("3 PM") || s.startsWith("15:00")) return 3;
+        return 0;
+    }
+
+    public void bookRoomSlot(String room, String day, String slotTime, String note,
+                             String instructorName, String instructorEmail) {
+        int dayIdx = parseDayIndex(day);
+        int slotIdx = parseSlotIndex(slotTime);
+        String courseLabel = (note != null && !note.trim().isEmpty()) ? note.trim() : "Reserved Lab Session";
+        String ownerName = (instructorName != null && !instructorName.isEmpty()) ? instructorName : "Instructor";
+        String ownerEmail = (instructorEmail != null && !instructorEmail.isEmpty()) ? instructorEmail : "";
+
+        allSeeds.add(new TimetableSeed("RES", dayIdx, slotIdx, room, courseLabel, "Reserved", ownerName, ownerEmail));
+        InstructorAccount acc = accountsByEmail.get(ownerEmail.toLowerCase(Locale.ROOT));
+        if (acc != null) {
+            acc.courses.add(courseLabel);
+        }
+    }
+
+    public TimetableSeed rescheduleClass(String fromRoom, String fromDay, String fromSlotTime,
+                                         String classTitle, String toRoom, String toDay, String toSlotTime,
+                                         String instructorName, String instructorEmail) {
+        int oldDayIdx = parseDayIndex(fromDay);
+        int oldSlotIdx = parseSlotIndex(fromSlotTime);
+        int newDayIdx = parseDayIndex(toDay);
+        int newSlotIdx = parseSlotIndex(toSlotTime);
+        String normalizedTitle = classTitle != null ? classTitle.trim() : "";
+
+        for (int i = 0; i < allSeeds.size(); i++) {
+            TimetableSeed oldSeed = allSeeds.get(i);
+            boolean roomMatches = fromRoom == null || fromRoom.isEmpty() || oldSeed.room.equalsIgnoreCase(fromRoom);
+            boolean slotMatches = oldSeed.day == oldDayIdx && oldSeed.slot == oldSlotIdx;
+            boolean courseMatches = normalizedTitle.isEmpty()
+                    || normalizedTitle.toLowerCase(Locale.ROOT).contains(oldSeed.course.toLowerCase(Locale.ROOT))
+                    || oldSeed.course.toLowerCase(Locale.ROOT).contains(normalizedTitle.toLowerCase(Locale.ROOT));
+
+            if (roomMatches && slotMatches && courseMatches) {
+                TimetableSeed movedSeed = new TimetableSeed(
+                        oldSeed.track,
+                        newDayIdx,
+                        newSlotIdx,
+                        toRoom,
+                        oldSeed.course,
+                        oldSeed.sessionType,
+                        oldSeed.instructorName,
+                        oldSeed.instructorEmail
+                );
+                allSeeds.set(i, movedSeed);
+                return movedSeed;
+            }
+        }
+
+        String courseName = normalizedTitle.isEmpty() ? "Rescheduled Class" : normalizedTitle;
+        String ownerName = (instructorName != null && !instructorName.isEmpty()) ? instructorName : "Instructor";
+        String ownerEmail = (instructorEmail != null && !instructorEmail.isEmpty()) ? instructorEmail : "";
+        TimetableSeed created = new TimetableSeed("CS", newDayIdx, newSlotIdx, toRoom, courseName, "Rescheduled", ownerName, ownerEmail);
+        allSeeds.add(created);
+        return created;
+    }
+
+    public TimetableSeed cancelClass(String room, String day, String slotTime, String classTitle) {
+        int dayIdx = parseDayIndex(day);
+        int slotIdx = parseSlotIndex(slotTime);
+        String normalizedTitle = classTitle != null ? classTitle.trim() : "";
+
+        for (int i = 0; i < allSeeds.size(); i++) {
+            TimetableSeed oldSeed = allSeeds.get(i);
+            boolean roomMatches = room == null || room.isEmpty() || oldSeed.room.equalsIgnoreCase(room);
+            boolean slotMatches = oldSeed.day == dayIdx && oldSeed.slot == slotIdx;
+            boolean courseMatches = normalizedTitle.isEmpty()
+                    || normalizedTitle.toLowerCase(Locale.ROOT).contains(oldSeed.course.toLowerCase(Locale.ROOT))
+                    || oldSeed.course.toLowerCase(Locale.ROOT).contains(normalizedTitle.toLowerCase(Locale.ROOT));
+
+            if (roomMatches && slotMatches && courseMatches) {
+                allSeeds.remove(i);
+                return oldSeed;
+            }
+        }
+        return null;
     }
 }

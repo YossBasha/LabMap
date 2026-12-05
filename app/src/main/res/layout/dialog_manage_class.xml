@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="340dp"
     android:layout_height="wrap_content"
     android:background="@drawable/bg_dialog"
-    android:padding="24dp"
-    tools:ignore="HardcodedText">
+    android:padding="24dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -17,7 +15,7 @@
             style="@style/LabMapText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Computer Architecture"
+            android:text="Manage Class"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -26,48 +24,32 @@
             style="@style/LabMapBody"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="Lab 4 • Sunday, 9:00 AM – 11:00 AM (Sec1 IT)"
-            android:textColor="@color/labmap_violet"
+            android:layout_marginTop="6dp"
+            android:text="Lab A • Monday, 1:00 PM – 3:00 PM"
             android:textSize="13sp" />
-
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="1dp"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@color/labmap_border" />
 
         <Button
             android:id="@+id/moveClassButton"
-            style="@style/LabMapSecondaryButton"
+            style="@style/LabMapButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Request Move Class"
-            android:textSize="13sp" />
-
-        <Space
-            android:layout_width="1dp"
-            android:layout_height="10dp" />
+            android:layout_height="48dp"
+            android:layout_marginTop="20dp"
+            android:text="MOVE CLASS TO ANOTHER ROOM" />
 
         <Button
             android:id="@+id/cancelClassButton"
             style="@style/LabMapDangerButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="Cancel Class Session"
-            android:textSize="13sp" />
-
-        <Space
-            android:layout_width="1dp"
-            android:layout_height="10dp" />
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:text="REQUEST CANCELLATION" />
 
         <Button
             android:id="@+id/closeDialogButton"
-            style="@style/LabMapButton"
+            style="@style/LabMapSecondaryButton"
             android:layout_width="match_parent"
-            android:layout_height="50dp"
-            android:text="CLOSE"
-            android:textSize="13sp" />
+            android:layout_height="44dp"
+            android:layout_marginTop="10dp"
+            android:text="CLOSE" />
     </LinearLayout>
 </FrameLayout>

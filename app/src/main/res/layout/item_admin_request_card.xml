@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="16dp"
+    android:background="@drawable/bg_card"
+    android:padding="20dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Top Header & Status/Conflict Badges -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/adminRequestRoomTitle"
+                style="@style/LabMapText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Lab 3"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/adminConflictBadge"
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginEnd="6dp"
+                android:background="@drawable/bg_badge_orange"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="⚠️ CONFLICT"
+                android:textColor="@color/labmap_orange"
+                android:textSize="10sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/adminStatusBadge"
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:background="@drawable/bg_badge_orange"
+                android:gravity="center"
+                android:paddingHorizontal="10dp"
+                android:text="Pending"
+                android:textColor="@color/labmap_orange"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/adminRequestRoomSubtitle"
+            style="@style/LabMapBody"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Floor 2 • 28 Workstations"
+            android:textSize="12sp" />
+
+        <!-- Instructor Info -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INSTRUCTOR:"
+                android:textColor="@color/labmap_violet"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/adminInstructorText"
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Eng. Sarah Johnson (sarah.j@fci.kfs.edu.eg)"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Requested Time Slot -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REQUESTED:"
+                android:textColor="@color/labmap_text_soft"
+                android:textSize="11sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/adminTimeText"
+                style="@style/LabMapText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:text="Wednesday • 10:00 AM – 1:00 PM"
+                android:textColor="@color/labmap_lime"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Note Text Box -->
+        <TextView
+            android:id="@+id/adminNoteText"
+            style="@style/LabMapText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_note"
+            android:padding="12dp"
+            android:text="Requesting Lab 3 for Computer Networks practical midterm exam."
+            android:textColor="@color/labmap_text"
+            android:textSize="13sp" />
+
+        <!-- Action Buttons Row (Approve / Suggest / Reject) -->
+        <LinearLayout
+            android:id="@+id/adminActionButtonsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="14dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/adminApproveButton"
+                style="@style/LabMapButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="APPROVE"
+                android:textSize="11sp" />
+
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/adminSuggestButton"
+                style="@style/LabMapSecondaryButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="SUGGEST LAB"
+                android:textSize="11sp" />
+
+            <Space
+                android:layout_width="6dp"
+                android:layout_height="1dp" />
+
+            <Button
+                android:id="@+id/adminRejectButton"
+                style="@style/LabMapDangerButton"
+                android:layout_width="0dp"
+                android:layout_height="44dp"
+                android:layout_weight="1"
+                android:text="REJECT"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>
